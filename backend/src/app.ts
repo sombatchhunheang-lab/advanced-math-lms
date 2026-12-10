@@ -20,11 +20,23 @@ import userRoutes from './routes/users.js';
 
 export function createApp() {
   const app = express();
+  app.set('trust proxy', 1);
 
+  const allowedOrigins = env.corsOrigin.split(',').map((s) => s.trim());
   app.use(helmet());
   app.use(
     cors({
-      origin: env.corsOrigin.split(',').map((s) => s.trim()),
+      origin(origin, callback) {
+        if (
+          !origin ||
+          allowedOrigins.includes(origin) ||
+          (Boolean(process.env.VERCEL) && origin.endsWith('.vercel.app'))
+        ) {
+          callback(null, true);
+        } else {
+          callback(new Error('Not allowed by CORS'));
+        }
+      },
       credentials: true,
     })
   );

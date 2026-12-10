@@ -2,6 +2,7 @@
   "name": "advanced-math-lms",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "Advanced Mathematics Teaching System (Grade 4-7) - Bilingual Khmer & English LMS",
   "scripts": {
     "dev:backend": "npm.cmd --prefix backend run dev",
@@ -13,5 +14,23 @@
     "build:frontend": "npm.cmd --prefix frontend run build",
     "typecheck": "npm.cmd --prefix backend run typecheck && npm.cmd --prefix frontend run typecheck",
     "test": "npm.cmd --prefix backend run test && npm.cmd --prefix frontend run test"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.2.17",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "exceljs": "^4.4.0",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.0",
+    "multer": "^1.4.5-lts.1",
+    "pdfkit": "^0.16.0",
+    "pg": "^8.13.1",
+    "pptxgenjs": "^3.12.0",
+    "uuid": "^11.0.5",
+    "zod": "^3.24.1"
   }
 }

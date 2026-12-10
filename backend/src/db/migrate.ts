@@ -8,9 +8,15 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 export async function runMigrations(db: DbClient = getDb()): Promise<string[]> {
-  const localDir = path.join(__dirname, 'migrations');
-  const srcDir = path.join(env.backendRoot, 'src', 'db', 'migrations');
-  const migrationsDir = fs.existsSync(localDir) ? localDir : srcDir;
+  const candidates = [
+    path.join(__dirname, 'migrations'),
+    path.join(env.backendRoot, 'src', 'db', 'migrations'),
+    path.join(process.cwd(), 'backend', 'src', 'db', 'migrations'),
+  ];
+  const migrationsDir = candidates.find((dir) => fs.existsSync(dir));
+  if (!migrationsDir) {
+    throw new Error(`Migrations directory not found. Checked: ${candidates.join(', ')}`);
+  }
   const files = fs
     .readdirSync(migrationsDir)
     .filter((f) => f.endsWith('.sql'))
