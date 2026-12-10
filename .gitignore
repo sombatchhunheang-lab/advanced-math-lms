@@ -1,0 +1,14 @@
+node_modules/
+dist/
+build/
+.env
+backend/data/
+backend/generated/slides/*.pptx
+backend/generated/pdfs/*.pdf
+backend/generated/uploads/*
+!backend/generated/slides/.gitkeep
+!backend/generated/pdfs/.gitkeep
+!backend/generated/uploads/.gitkeep
+coverage/
+*.log
+.DS_Store

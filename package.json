@@ -1,0 +1,17 @@
+{
+  "name": "advanced-math-lms",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Advanced Mathematics Teaching System (Grade 4-7) - Bilingual Khmer & English LMS",
+  "scripts": {
+    "dev:backend": "npm.cmd --prefix backend run dev",
+    "dev:frontend": "npm.cmd --prefix frontend run dev",
+    "migrate": "npm.cmd --prefix backend run migrate",
+    "seed": "npm.cmd --prefix backend run seed",
+    "build": "npm.cmd --prefix backend run build && npm.cmd --prefix frontend run build",
+    "build:backend": "npm.cmd --prefix backend run build",
+    "build:frontend": "npm.cmd --prefix frontend run build",
+    "typecheck": "npm.cmd --prefix backend run typecheck && npm.cmd --prefix frontend run typecheck",
+    "test": "npm.cmd --prefix backend run test && npm.cmd --prefix frontend run test"
+  }
+}
